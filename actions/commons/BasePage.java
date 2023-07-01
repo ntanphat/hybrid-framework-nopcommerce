@@ -20,8 +20,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 public class BasePage {
-	/* Biến toàn cục */
-	WebDriver driver;
+	//static ko cần khởi tạo mà vẫn có thể truy cập trong phạm vi class
+	public static BasePage getBasePage() {
+		return new BasePage();
+	}
 
 	/* Web Browser Functions */
 	public void openPageURL(WebDriver driver, String pageUrl) {
@@ -279,17 +281,17 @@ public class BasePage {
 		return (String) ((JavascriptExecutor) driver).executeScript("return document.documentElement.innerText;");
 	}
 
-	public boolean areExpectedTextInInnerText(String textExpected) {
+	public boolean areExpectedTextInInnerText(WebDriver driver, String textExpected) {
 		String textActual = (String) ((JavascriptExecutor) driver)
 				.executeScript("return document.documentElement.innerText.match('" + textExpected + "')[0];");
 		return textActual.equals(textExpected);
 	}
 
-	public void scrollToBottomPage() {
+	public void scrollToBottomPage(WebDriver driver) {
 		((JavascriptExecutor) driver).executeScript("window.scrollBy(0,document.body.scrollHeight)");
 	}
 
-	public void navigateToUrlByJS(String url) {
+	public void navigateToUrlByJS(WebDriver driver, String url) {
 		((JavascriptExecutor) driver).executeScript("window.location = '" + url + "'");
 	}
 
