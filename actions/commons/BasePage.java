@@ -341,7 +341,7 @@ public class BasePage {
 		return status;
 	}
 
-	public void waitElementVisible (WebDriver driver, String locator) {
+	public void waitForElementVisible (WebDriver driver, String locator) {
 		new WebDriverWait(driver, 30).until(ExpectedConditions.visibilityOfElementLocated(getByXpath(locator)));
 	}
 	
@@ -357,7 +357,7 @@ public class BasePage {
 		new WebDriverWait(driver, 30).until(ExpectedConditions.invisibilityOfAllElements(getListWebElement(driver, locator)));
 	}
 	
-	public void waitElementClickable (WebDriver driver, String locator) {
+	public void waitForElementClickable (WebDriver driver, String locator) {
 		new WebDriverWait(driver, 30).until(ExpectedConditions.elementToBeClickable(getByXpath(locator)));
 	}
 	

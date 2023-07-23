@@ -1,5 +1,30 @@
 package pageObjects;
 
-public class HomePageObject {
+import org.openqa.selenium.WebDriver;
+
+import commons.BasePage;
+import pageUIs.HomePageUI;
+
+public class HomePageObject extends BasePage {
+	WebDriver driver;
+
+	public HomePageObject(WebDriver driver) {
+		this.driver = driver;
+	}
+
+	public void clickToRegisterLink() {
+		waitForElementVisible(driver, HomePageUI.REGISTER_LINK);
+		clickToElement(driver, HomePageUI.REGISTER_LINK);
+	}
+
+	public void clickLoginLink() {
+		waitForElementVisible(driver, HomePageUI.LOGIN_LINK);
+		clickToElement(driver, HomePageUI.LOGIN_LINK);
+	}
+
+	public void clickToMyAccountLink() {
+		waitForElementVisible(driver, HomePageUI.MY_ACCOUNT_LINK);
+		clickToElement(driver, HomePageUI.MY_ACCOUNT_LINK);
+	}
 
 }
