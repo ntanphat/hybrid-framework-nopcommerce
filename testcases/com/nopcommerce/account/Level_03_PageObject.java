@@ -15,6 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 
@@ -33,11 +34,11 @@ public class Level_03_PageObject extends BasePage {
 		projectPath = System.getProperty("user.dir");
 		osName = System.getProperty("os.name");
 		if (osName.contains("Mac")) {
-			System.setProperty("webdriver.chrome.driver", projectPath + "/browserDrivers/chromedriver");
+			System.setProperty("webdriver.edge.driver", projectPath + "/browserDrivers/msedgedriver");
 		} else {
-			System.setProperty("webdriver.chrome.driver", projectPath + "/browserDriversW/chromedriver.exe");
+			System.setProperty("webdriver.edge.driver", projectPath + "/browserDriversW/msedgedriver.exe");
 		}
-		driver = new ChromeDriver();
+		driver = new EdgeDriver();
 		//driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
 		
