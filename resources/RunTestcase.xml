@@ -5,11 +5,11 @@
 	<test name="Run on Firefox">
 	<parameter name="browser" value="firefox"/>
 		<classes>
-			<class name="com.nopcommerce.account.Level_05_WebDriverManager" />
+			<class name="com.nopcommerce.account.Level_06_Selenium_Page_Factory" />
 		</classes>
 	</test>
 	
-	
+	<!-- 
 	<test name="Run on Chrome">
 	<parameter name="browser" value="chrome"/>
 		<classes>
@@ -23,6 +23,9 @@
 			<class name="com.nopcommerce.account.Level_04_Multiple_Browsers" />
 		</classes>
 	</test>
+	
+	-->
+	
 	
 	<!--
 	<test name="Run on Opera">
