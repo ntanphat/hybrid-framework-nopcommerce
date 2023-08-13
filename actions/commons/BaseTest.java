@@ -13,6 +13,7 @@ import org.openqa.selenium.safari.SafariDriver;
 public class BaseTest {
 	protected String projectPath = System.getProperty("user.dir");
 	protected WebDriver driver;
+	
 	protected WebDriver getBrowserDriver(String browserName) {
 		BrowserList browser = BrowserList.valueOf(browserName.toUpperCase());
 		if (browser == BrowserList.FIREFOX) {
