@@ -20,6 +20,13 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
+import pageObjects.AddressPageObject;
+import pageObjects.CustomerPageObject;
+import pageObjects.OrdersPageObject;
+import pageObjects.RewardPointsPageObject;
+import pageUIs.BasePageUI;
+
+
 public class BasePage {
 	//static ko cần khởi tạo mà vẫn có thể truy cập trong phạm vi class
 	public static BasePage getBasePage() {
@@ -362,9 +369,29 @@ public class BasePage {
 		new WebDriverWait(driver, Duration.ofSeconds(30)).until(ExpectedConditions.elementToBeClickable(getByXpath(locator)));
 	}
 	
+	public AddressPageObject openAddressPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.ADDRESS_LINK_TEXT);
+		clickToElement(driver, BasePageUI.ADDRESS_LINK_TEXT);
+		return PageGeneratorManager.getAddressPage(driver);
+	}
 	
+	public OrdersPageObject openOrdersPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.ORDERS_LINK_TEXT);
+		clickToElement(driver, BasePageUI.ORDERS_LINK_TEXT);
+		return PageGeneratorManager.getOrdersPage(driver);
+	}
 	
+	public RewardPointsPageObject openRewardPointsPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.REWARD_POINTS_LINK_TEXT);
+		clickToElement(driver, BasePageUI.REWARD_POINTS_LINK_TEXT);
+		return PageGeneratorManager.getRewardPointsPage(driver);
+	}
 	
+	public CustomerPageObject openCustomerPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.CUSTOMER_INFO_LINK_TEXT);
+		clickToElement(driver, BasePageUI.CUSTOMER_INFO_LINK_TEXT);
+		return PageGeneratorManager.getCustomerPage(driver);
+	}
 	
 	
 	
