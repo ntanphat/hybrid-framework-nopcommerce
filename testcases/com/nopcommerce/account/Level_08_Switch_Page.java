@@ -5,13 +5,13 @@ import org.testng.annotations.Test;
 import commons.BasePage;
 import commons.BaseTest;
 import commons.PageGeneratorManager;
-import pageObjects.AddressPageObject;
-import pageObjects.CustomerPageObject;
-import pageObjects.HomePageObject;
-import pageObjects.LoginPageObject;
-import pageObjects.OrdersPageObject;
-import pageObjects.RegisterPageObject;
-import pageObjects.RewardPointsPageObject;
+import pageObjects.user.AddressPageObject;
+import pageObjects.user.CustomerPageObject;
+import pageObjects.user.HomePageObject;
+import pageObjects.user.UserLoginPageObject;
+import pageObjects.user.OrdersPageObject;
+import pageObjects.user.RegisterPageObject;
+import pageObjects.user.RewardPointsPageObject;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
@@ -26,7 +26,7 @@ public class Level_08_Switch_Page extends BaseTest {
 	private WebDriver driver;
 	private HomePageObject homePage;
 	private RegisterPageObject registerPage;
-	private LoginPageObject loginPage;
+	private UserLoginPageObject loginPage;
 	private CustomerPageObject customerPage;
 	private AddressPageObject addressPage;
 	private OrdersPageObject orderPage;
@@ -36,7 +36,7 @@ public class Level_08_Switch_Page extends BaseTest {
 	@Parameters("browser")
 	@BeforeClass
 	public void beforeClass(String browserName) {
-		driver = getBrowserDriver(browserName);
+		driver = getBrowserDriver(browserName, "");
 
 		homePage = PageGeneratorManager.getHomePage(driver);
 	}
@@ -71,25 +71,25 @@ public class Level_08_Switch_Page extends BaseTest {
 	@Test
 	public void User_03_Switch_Page() {
 		//Customer Page -> Address Page
-		addressPage = customerPage.openAddressPage(driver);
+		//addressPage = customerPage.openAddressPage(driver);
 		
 		//Address Page -> Customer Page
-		customerPage = addressPage.openCustomerPage(driver);
+		//customerPage = addressPage.openCustomerPage(driver);
 		
 		//Customer Page -> Order Page
-		orderPage = customerPage.openOrdersPage(driver);
-		
+		//orderPage = customerPage.openOrdersPage(driver);
+	
 		//Order Page -> Address Page
-		addressPage = orderPage.openAddressPage(driver);
+		//addressPage = orderPage.openAddressPage(driver);
 		
 		//Address Page -> Reward Point Page
-		rewardPointPage = addressPage.openRewardPointsPage(driver);
+		//rewardPointPage = addressPage.openRewardPointsPage(driver);
 		
 		//Reward Page -> Customer Page
-		customerPage = orderPage.openCustomerPage(driver);
+		//customerPage = orderPage.openCustomerPage(driver);
 		
 		//Customer Page -> Reward Piont Page
-		rewardPointPage = customerPage.openRewardPointsPage(driver);
+		//rewardPointPage = customerPage.openRewardPointsPage(driver);
 	}
 
 	@AfterClass

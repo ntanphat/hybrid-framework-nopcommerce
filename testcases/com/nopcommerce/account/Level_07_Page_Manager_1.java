@@ -4,10 +4,10 @@ import org.testng.annotations.Test;
 
 import commons.BasePage;
 import commons.BaseTest;
-import pageObjects.CustomerPageObject;
-import pageObjects.HomePageObject;
-import pageObjects.LoginPageObject;
-import pageObjects.RegisterPageObject;
+import pageObjects.user.CustomerPageObject;
+import pageObjects.user.HomePageObject;
+import pageObjects.user.UserLoginPageObject;
+import pageObjects.user.RegisterPageObject;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
@@ -22,14 +22,14 @@ public class Level_07_Page_Manager_1 extends BaseTest {
 	private WebDriver driver;
 	private HomePageObject homePage;
 	private RegisterPageObject registerPage;
-	private LoginPageObject loginPage;
+	private UserLoginPageObject loginPage;
 	private CustomerPageObject customerPage;
 	private String emailAddress = getEmailRandom();
 
 	@Parameters("browser")
 	@BeforeClass
 	public void beforeClass(String browserName) {
-		driver = getBrowserDriver(browserName);
+		driver = getBrowserDriver(browserName, "");
 
 		homePage = new HomePageObject(driver);
 	}
@@ -115,7 +115,7 @@ public class Level_07_Page_Manager_1 extends BaseTest {
 		registerPage.clickToNopCommerceLogo();
 		homePage = new HomePageObject(driver);
 		homePage.clickLoginLink();
-		loginPage = new LoginPageObject(driver);
+		loginPage = new UserLoginPageObject(driver);
 		loginPage.enterToEmailTextbox(emailAddress);
 		loginPage.enterToPasswordTextBox("1234bbaa");
 		loginPage.clickToLoginButton();

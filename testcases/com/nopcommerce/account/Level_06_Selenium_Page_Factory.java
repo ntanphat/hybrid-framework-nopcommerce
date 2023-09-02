@@ -27,7 +27,7 @@ public class Level_06_Selenium_Page_Factory extends BaseTest {
 	@Parameters("browser")
 	@BeforeClass
 	public void beforeClass(String browserName) {
-		driver = getBrowserDriver(browserName);
+		driver = getBrowserDriver(browserName, "");
 
 		homePage = new HomePageObject(driver);
 	}

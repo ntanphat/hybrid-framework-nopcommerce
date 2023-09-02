@@ -3,10 +3,10 @@ package com.nopcommerce.account;
 import org.testng.annotations.Test;
 
 import commons.BasePage;
-import pageObjects.CustomerPageObject;
-import pageObjects.HomePageObject;
-import pageObjects.LoginPageObject;
-import pageObjects.RegisterPageObject;
+import pageObjects.user.CustomerPageObject;
+import pageObjects.user.HomePageObject;
+import pageObjects.user.UserLoginPageObject;
+import pageObjects.user.RegisterPageObject;
 
 import org.testng.annotations.BeforeClass;
 
@@ -25,7 +25,7 @@ public class Level_03_PageObject extends BasePage {
 	private String osName;
 	private HomePageObject homePage;
 	private RegisterPageObject registerPage;
-	private LoginPageObject loginPage;
+	private UserLoginPageObject loginPage;
 	private CustomerPageObject customerPage;
 	private String emailAddress = getEmailRandom();
 
@@ -125,7 +125,7 @@ public class Level_03_PageObject extends BasePage {
 		registerPage.clickToNopCommerceLogo();
 		homePage = new HomePageObject(driver);
 		homePage.clickLoginLink();
-		loginPage = new LoginPageObject(driver);
+		loginPage = new UserLoginPageObject(driver);
 		loginPage.enterToEmailTextbox(emailAddress);
 		loginPage.enterToPasswordTextBox("1234bbaa");
 		loginPage.clickToLoginButton();

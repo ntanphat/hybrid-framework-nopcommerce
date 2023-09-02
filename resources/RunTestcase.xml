@@ -3,8 +3,10 @@
 	
 	<test name="Run on Firefox">
 	<parameter name="browser" value="firefox"/>
+	<parameter name="adminURL" value="https://admin-demo.nopcommerce.com/"/>
+	<parameter name="userURL" value="https://demo.nopcommerce.com/"/>
 		<classes>
-			<class name="com.nopcommerce.account.Level_08_Switch_Page" />
+			<class name="com.nopcommerce.account.Level_10_Switch_Role" />
 		</classes>
 	</test>
 	

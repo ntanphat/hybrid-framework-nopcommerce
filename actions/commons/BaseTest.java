@@ -14,7 +14,7 @@ public class BaseTest {
 	protected String projectPath = System.getProperty("user.dir");
 	protected WebDriver driver;
 
-	protected WebDriver getBrowserDriver(String browserName) {
+	protected WebDriver getBrowserDriver(String browserName, String url) {
 		BrowserList browser = BrowserList.valueOf(browserName.toUpperCase());
 		/*
 		 * if (browser == BrowserList.FIREFOX) {
@@ -55,7 +55,7 @@ public class BaseTest {
 		//driver.manage().window().setSize(new Dimension(1920, 1080));
 		driver.manage().window().setSize(new Dimension(1680 , 1050));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-		driver.get("https://demo.nopcommerce.com/");
+		driver.get(url);
 		return driver;
 	}
 
