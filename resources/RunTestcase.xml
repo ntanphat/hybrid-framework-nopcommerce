@@ -6,7 +6,7 @@
 	<parameter name="adminURL" value="https://admin-demo.nopcommerce.com/"/>
 	<parameter name="userURL" value="https://demo.nopcommerce.com/"/>
 		<classes>
-			<class name="com.nopcommerce.account.Level_10_Switch_Role" />
+			<class name="com.nopcommerce.account.Level_12_Dynamic_Locator_Rest_Param" />
 		</classes>
 	</test>
 	

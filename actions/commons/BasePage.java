@@ -27,9 +27,8 @@ import pageObjects.user.OrdersPageObject;
 import pageObjects.user.RewardPointsPageObject;
 import pageUIs.user.BasePageUI;
 
-
 public class BasePage {
-	//static ko cần khởi tạo mà vẫn có thể truy cập trong phạm vi class
+	// static ko cần khởi tạo mà vẫn có thể truy cập trong phạm vi class
 	public static BasePage getBasePage() {
 		return new BasePage();
 	}
@@ -151,6 +150,10 @@ public class BasePage {
 		return By.xpath(locator);
 	}
 
+	public String getDynamicLocator(String locator, String... restParams) {
+		return String.format(locator, (Object[]) restParams);
+	}
+
 	public By getByLocator(String locatorType) {
 		By by = null;
 		if (locatorType.startsWith("xpath=") || locatorType.startsWith("XPath=") || locatorType.startsWith("Xpath=")
@@ -160,19 +163,21 @@ public class BasePage {
 			by = By.cssSelector(locatorType.substring(4));
 		} else if (locatorType.startsWith("id=") || locatorType.startsWith("Id=") || locatorType.startsWith("ID=")) {
 			by = By.id(locatorType.substring(3));
-		} else if (locatorType.startsWith("name=") || locatorType.startsWith("Name=") || locatorType.startsWith("NAME=")) {
+		} else if (locatorType.startsWith("name=") || locatorType.startsWith("Name=")
+				|| locatorType.startsWith("NAME=")) {
 			by = By.name(locatorType.substring(5));
-		} else if (locatorType.startsWith("class=") || locatorType.startsWith("Class=") || locatorType.startsWith("CLASS=")) {
+		} else if (locatorType.startsWith("class=") || locatorType.startsWith("Class=")
+				|| locatorType.startsWith("CLASS=")) {
 			by = By.className(locatorType.substring(6));
-		} else if (locatorType.startsWith("tagname=") || locatorType.startsWith("Tagname=") || locatorType.startsWith("TAGNAME=")
-				|| locatorType.startsWith("TagName=")) {
+		} else if (locatorType.startsWith("tagname=") || locatorType.startsWith("Tagname=")
+				|| locatorType.startsWith("TAGNAME=") || locatorType.startsWith("TagName=")) {
 			by = By.tagName(locatorType.substring(8));
 		} else {
 			throw new RuntimeException("Locator type is invalid.");
 		}
 		return by;
 	}
-	
+
 	public WebElement getWebElement(WebDriver driver, String locator) {
 		return driver.findElement(getByLocator(locator));
 	}
@@ -185,13 +190,26 @@ public class BasePage {
 		getWebElement(driver, locator).click();
 	}
 
+	public void clickToElement(WebDriver driver, String locator, String... restParams) {
+		getWebElement(driver, getDynamicLocator(locator, restParams)).click();
+	}
+
 	public void sendKeyToElement(WebDriver driver, String locator, String value) {
 		getWebElement(driver, locator).clear();
 		getWebElement(driver, locator).sendKeys(value);
 	}
 
+	public void sendKeyToElement(WebDriver driver, String locator, String value, String... restParams) {
+		getWebElement(driver, getDynamicLocator(locator, restParams)).clear();
+		getWebElement(driver, getDynamicLocator(locator, restParams)).sendKeys(value);
+	}
+
 	public String getElementText(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).getText();
+	}
+
+	public String getElementText(WebDriver driver, String locator, String... restParams) {
+		return getWebElement(driver, getDynamicLocator(locator, restParams)).getText();
 	}
 
 	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String visibleText) {
@@ -267,6 +285,10 @@ public class BasePage {
 		return getWebElement(driver, locator).isDisplayed();
 	}
 
+	public boolean isElementDisplay(WebDriver driver, String locator, String... restParams) {
+		return getWebElement(driver, getDynamicLocator(locator, restParams)).isDisplayed();
+	}
+
 	public boolean isElementSelected(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isSelected();
 	}
@@ -276,7 +298,8 @@ public class BasePage {
 	}
 
 	public void switchToIframe(WebDriver driver, String locator) {
-		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(getByLocator(locator)));
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(getByLocator(locator)));
 	}
 
 	public void switchToDefaultContent(WebDriver driver) {
@@ -372,26 +395,41 @@ public class BasePage {
 		return status;
 	}
 
-	public void waitForElementVisible (WebDriver driver, String locator) {
-		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(locator)));
+	public void waitForElementVisible(WebDriver driver, String locator) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.visibilityOfElementLocated(getByLocator(locator)));
 	}
-	
-	public void waitListElementVisible (WebDriver driver, String locator) {
-		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(ExpectedConditions.visibilityOfAllElements(getListWebElement(driver, locator)));
+
+	public void waitForElementVisible(WebDriver driver, String locator, String... restParams) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(
+				ExpectedConditions.visibilityOfElementLocated(getByLocator(getDynamicLocator(locator, restParams))));
 	}
-	
-	public void waitElementInvisible (WebDriver driver, String locator) {
-		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
+
+	public void waitListElementVisible(WebDriver driver, String locator) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.visibilityOfAllElements(getListWebElement(driver, locator)));
 	}
-	
-	public void waitListElementInvisible (WebDriver driver, String locator) {
-		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(ExpectedConditions.invisibilityOfAllElements(getListWebElement(driver, locator)));
+
+	public void waitForElementInvisible(WebDriver driver, String locator) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
 	}
-	
-	public void waitForElementClickable (WebDriver driver, String locator) {
-		new WebDriverWait(driver, Duration.ofSeconds(longTimeout)).until(ExpectedConditions.elementToBeClickable(getByLocator(locator)));
+
+	public void waitListElementInvisible(WebDriver driver, String locator) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.invisibilityOfAllElements(getListWebElement(driver, locator)));
 	}
-	
+
+	public void waitForElementClickable(WebDriver driver, String locator) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.elementToBeClickable(getByLocator(locator)));
+	}
+
+	public void waitForElementClickable(WebDriver driver, String locator, String... restParams) {
+		new WebDriverWait(driver, Duration.ofSeconds(longTimeout))
+				.until(ExpectedConditions.elementToBeClickable(getByLocator(getDynamicLocator(locator, restParams))));
+	}
+
 	public boolean isPageLoadedSuccess(WebDriver driver) {
 		WebDriverWait explicitWait = new WebDriverWait(driver, Duration.ofSeconds(longTimeout));
 		JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
@@ -410,16 +448,7 @@ public class BasePage {
 		};
 		return explicitWait.until(jQueryLoad) && explicitWait.until(jsLoad);
 	}
-	
+
 	private long longTimeout = GlobalConstants.LONG_TIMEOUT;
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
 }

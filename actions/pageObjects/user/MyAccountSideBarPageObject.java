@@ -1,5 +1,7 @@
 package pageObjects.user;
 
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 
 import commons.BasePage;
@@ -11,6 +13,11 @@ public class MyAccountSideBarPageObject extends BasePage {
 
 	public MyAccountSideBarPageObject(WebDriver driver) {
 		this.driver = driver;
+	}
+	
+	public MyAccountSideBarPageObject(WebDriver driver, long timeout) {
+		this.driver = driver;
+		this.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(timeout));
 	}
 	
 	public AddressPageObject openAddressPage() {
@@ -35,6 +42,29 @@ public class MyAccountSideBarPageObject extends BasePage {
 		waitForElementClickable(driver, MyAccountSideBarPageUI.CUSTOMER_INFO_LINK_TEXT);
 		clickToElement(driver, MyAccountSideBarPageUI.CUSTOMER_INFO_LINK_TEXT);
 		return PageGeneratorManager.getCustomerPage(driver);
+	}
+	
+	public MyAccountSideBarPageObject openDynamicSideBar (String pageName) {
+		waitForElementClickable(driver, MyAccountSideBarPageUI.DYNAMIC_SIDEBAR_LINK_TEXT,pageName);
+		clickToElement(driver, MyAccountSideBarPageUI.DYNAMIC_SIDEBAR_LINK_TEXT,pageName);
+		switch (pageName) {
+		case "Addresses":
+			return PageGeneratorManager.getAddressPage(driver);
+		case "Customer info":
+			return PageGeneratorManager.getCustomerPage(driver);
+		case "Reward points":
+			return PageGeneratorManager.getRewardPointsPage(driver);
+		case "Orders":
+			return PageGeneratorManager.getOrdersPage(driver);
+		default:
+			new RuntimeException("Sidebar page name is incorrect.");
+			return null;
+		}
+	}
+	
+	public void openDynamicSideBarByName (String pageName) {
+		waitForElementClickable(driver, MyAccountSideBarPageUI.DYNAMIC_SIDEBAR_LINK_TEXT,pageName);
+		clickToElement(driver, MyAccountSideBarPageUI.DYNAMIC_SIDEBAR_LINK_TEXT,pageName);
 	}
 
 }
