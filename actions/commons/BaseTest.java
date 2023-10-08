@@ -14,7 +14,7 @@ public class BaseTest {
 	protected String projectPath = System.getProperty("user.dir");
 	protected WebDriver driver;
 
-	protected WebDriver getBrowserDriver(String browserName, String url) {
+	protected WebDriver getBrowserDriver(String browserName) {
 		BrowserList browser = BrowserList.valueOf(browserName.toUpperCase());
 		/*
 		 * if (browser == BrowserList.FIREFOX) {
@@ -32,6 +32,35 @@ public class BaseTest {
 		 * else if (browser == BrowserList.SAFARI) { driver = new SafariDriver(); } else
 		 * { throw new RuntimeException("Browser name is invalid"); }
 		 */
+
+		switch (browser) {
+		case FIREFOX:
+			driver = new FirefoxDriver();
+			break;
+		case CHROME:
+			driver = new ChromeDriver();
+			break;
+		case EDGE:
+			driver = new EdgeDriver();
+			break;
+		case SAFARI:
+			driver = new SafariDriver();
+			break;
+		default:
+			throw new RuntimeException("Browser name is invalid");
+		}
+
+		// driver.manage().window().maximize();
+		driver.manage().window().setPosition(new Point(0, 0));
+		//driver.manage().window().setSize(new Dimension(1920, 1080));
+		driver.manage().window().setSize(new Dimension(1680 , 1050));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT));
+		driver.get("https://demo.nopcommerce.com/");
+		return driver;
+	}
+	
+	protected WebDriver getBrowserDriver(String browserName, String url) {
+		BrowserList browser = BrowserList.valueOf(browserName.toUpperCase());
 
 		switch (browser) {
 		case FIREFOX:
