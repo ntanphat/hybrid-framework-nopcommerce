@@ -1,6 +1,10 @@
 package pageObjects.jquery;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 import commons.BasePage;
 import pageUIs.jquery.HomePageUI;
@@ -35,6 +39,44 @@ public class HomePageObject extends BasePage {
 	public void clickToRowActionByCountryName(String countryName, String rowAction) {
 		waitForElementClickable(driver, HomePageUI.ROW_ACTION_BY_COUNTRY_NAME, countryName, rowAction);
 		clickToElement(driver, HomePageUI.ROW_ACTION_BY_COUNTRY_NAME, countryName, rowAction);
+		
+	}
+
+	public void getAllPageValuesByColumnName(String columnName) {
+		List<String> allValues = new ArrayList<String>();
+		List<WebElement> allPageLinks = getListWebElement(driver, HomePageUI.ALL_PAGE_LINKS);
+		int columnIndex = getListElementSize(driver, HomePageUI.COLUMN_INDEX_BY_COLUMN_NAME, columnName) + 1;
+		
+		for (WebElement pageLink : allPageLinks) {
+			pageLink.click();
+			sleepInSec(2);
+			List<WebElement> allRowValues = getListWebElement(driver, HomePageUI.ALL_VALUE_BY_COLUMN_INDEX, String.valueOf(columnIndex) );
+			for (WebElement rowValue : allRowValues) {
+				allValues.add(rowValue.getText());
+			}
+		}
+		
+		for (String value : allValues) {
+			System.out.println(value);
+		}
+	}
+
+	public void enterToTextBoxByColumnNameAndRowIndex(String columnName, String rowIndex, String value) {
+		int columnIndex = getListElementSize(driver, HomePageUI.COLUMN_INDEX_BY_COLUMN_NAME_2, columnName) + 1;
+		waitForElementVisible(driver, HomePageUI.DYNAMIC_TEXTBOX_BY_COLUMN_INDEX_AND_ROW_INDEX, rowIndex, String.valueOf(columnIndex));
+		sendKeyToElement(driver, HomePageUI.DYNAMIC_TEXTBOX_BY_COLUMN_INDEX_AND_ROW_INDEX, value, rowIndex, String.valueOf(columnIndex));
+	}
+
+	public void selectDropDownByColumnNameAndRowIndex(String columnName, String rowIndex, String value) {
+		int columnIndex = getListElementSize(driver, HomePageUI.COLUMN_INDEX_BY_COLUMN_NAME_2, columnName) + 1;
+		waitForElementVisible(driver, HomePageUI.DYNAMIC_DROPDOWN_BY_COLUMN_INDEX_AND_ROW_INDEX, rowIndex, String.valueOf(columnIndex));
+		selectItemInDefaultDropdown(driver, HomePageUI.DYNAMIC_DROPDOWN_BY_COLUMN_INDEX_AND_ROW_INDEX, value, rowIndex, String.valueOf(columnIndex));
+	}
+
+	public void clickToCheckBoxByColumnNameAndRowIndex(String columnName, String rowIndex) {
+		int columnIndex = getListElementSize(driver, HomePageUI.COLUMN_INDEX_BY_COLUMN_NAME_2, columnName) + 1;
+		waitForElementVisible(driver, HomePageUI.DYNAMIC_CHECKBOX_BY_COLUMN_INDEX_AND_ROW_INDEX, rowIndex, String.valueOf(columnIndex));
+		checkToElement(driver, HomePageUI.DYNAMIC_CHECKBOX_BY_COLUMN_INDEX_AND_ROW_INDEX, rowIndex, String.valueOf(columnIndex));
 		
 	}
 }

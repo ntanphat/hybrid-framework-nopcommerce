@@ -151,6 +151,7 @@ public class BasePage {
 	}
 
 	public String getDynamicLocator(String locator, String... restParams) {
+		//System.out.println(String.format(locator, (Object[]) restParams));
 		return String.format(locator, (Object[]) restParams);
 	}
 
@@ -185,6 +186,10 @@ public class BasePage {
 	public List<WebElement> getListWebElement(WebDriver driver, String locator) {
 		return driver.findElements(getByLocator(locator));
 	}
+	
+	public List<WebElement> getListWebElement(WebDriver driver, String locator, String... restParams) {
+		return driver.findElements(getByLocator(getDynamicLocator(locator, restParams)));
+	}
 
 	public void clickToElement(WebDriver driver, String locator) {
 		getWebElement(driver, locator).click();
@@ -214,6 +219,10 @@ public class BasePage {
 
 	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String visibleText) {
 		new Select(getWebElement(driver, locator)).selectByVisibleText(visibleText);
+	}
+	
+	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String visibleText, String... restParams) {
+		new Select(getWebElement(driver, getDynamicLocator(locator, restParams))).selectByVisibleText(visibleText);
 	}
 
 	public String getFirstSelectedTextInDefaultDropdonw(WebDriver driver, String locator) {
@@ -256,6 +265,10 @@ public class BasePage {
 	public int getListElementSize(WebDriver driver, String locator) {
 		return getListWebElement(driver, locator).size();
 	}
+	
+	public int getListElementSize(WebDriver driver, String locator, String... restParams) {
+		return getListWebElement(driver, getDynamicLocator(locator, restParams)).size();
+	}
 
 	/**
 	 * Apply for checkbox and radio button
@@ -266,6 +279,12 @@ public class BasePage {
 	public void checkToElement(WebDriver driver, String locator) {
 		if (!getWebElement(driver, locator).isSelected()) {
 			getWebElement(driver, locator).click();
+		}
+	}
+	
+	public void checkToElement(WebDriver driver, String locator, String... restParams) {
+		if (!getWebElement(driver, getDynamicLocator(locator, restParams)).isSelected()) {
+			getWebElement(driver, getDynamicLocator(locator, restParams)).click();
 		}
 	}
 
