@@ -3,9 +3,9 @@
 	
 	<test name="Run on Firefox">
 	<parameter name="browser" value="firefox"/>
-	<parameter name="url" value="https://www.jqueryscript.net/demo/CRUD-Data-Grid-Plugin-jQuery-Quickgrid/"/>
+	<parameter name="url" value="https://blueimp.github.io/jQuery-File-Upload/"/>
 		<classes>
-			<class name="com.jquery.table.Level_13_Handle_DataTable" />
+			<class name="com.jquery.upload.Level_14_Upload_File" />
 		</classes>
 	</test>
 	
