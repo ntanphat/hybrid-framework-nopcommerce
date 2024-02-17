@@ -1,0 +1,16 @@
+[17-02-2024 21:23:08.372 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 01: Verify register link is displayed
+[17-02-2024 21:23:08.556 INFO com.nopcommerce.account.Level_16_Log] - --------------------FAILED--------------------
+[17-02-2024 21:23:08.556 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 02: Click to register link
+[17-02-2024 21:23:09.869 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 03: Click to register button
+[17-02-2024 21:23:10.278 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 04: Verify error msg at First Name text box
+[17-02-2024 21:23:10.328 INFO com.nopcommerce.account.Level_16_Log] - --------------------PASSED--------------------
+[17-02-2024 21:23:10.329 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 05: Verify error msg at Last Name text box
+[17-02-2024 21:23:10.367 INFO com.nopcommerce.account.Level_16_Log] - --------------------FAILED--------------------
+[17-02-2024 21:23:10.368 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 06: Enter to First Name text box
+[17-02-2024 21:23:10.438 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 07: Enter to Last Name text box
+[17-02-2024 21:23:10.504 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 08: Enter to Email text box
+[17-02-2024 21:23:10.590 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 09: Enter to Password text box
+[17-02-2024 21:23:10.646 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 10: Enter to Confirm Password text box
+[17-02-2024 21:23:10.707 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 11: Click to Register button
+[17-02-2024 21:23:11.382 INFO com.nopcommerce.account.Level_16_Log] - Register - Step 12: Verify Success message is display
+[17-02-2024 21:23:11.557 INFO com.nopcommerce.account.Level_16_Log] - --------------------FAILED--------------------

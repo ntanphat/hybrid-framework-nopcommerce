@@ -8,7 +8,7 @@
 	<test name="Run on Firefox">
 	<parameter name="browser" value="firefox"/>
 		<classes>
-			<class name="com.nopcommerce.account.Level_15_Assert_Verify" />
+			<class name="com.nopcommerce.account.Level_16_Log" />
 		</classes>
 	</test>
 	

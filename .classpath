@@ -14,5 +14,7 @@
 	<classpathentry kind="lib" path="libSelenium/selenium-server-4.11.0.jar" sourcepath="libSelenium/client-combined-3.141.59-sources.jar"/>
 	<classpathentry kind="lib" path="libAssertJ/assertj-core-3.24.2.jar"/>
 	<classpathentry kind="lib" path="libAssertJ/byte-buddy-1.12.21.jar"/>
+	<classpathentry kind="lib" path="libLog4Jver2/log4j-api-2.19.0.jar"/>
+	<classpathentry kind="lib" path="libLog4Jver2/log4j-core-2.19.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
