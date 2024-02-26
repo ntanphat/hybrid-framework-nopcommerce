@@ -1,0 +1,32 @@
+[20-02-2024 06:55:40.628 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 01: Verify register link is displayed
+[20-02-2024 06:55:40.825 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------FAILED--------------------
+[20-02-2024 06:55:40.827 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 02: Click to register link
+[20-02-2024 06:55:41.892 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 03: Click to register button
+[20-02-2024 06:55:42.326 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 04: Verify error msg at First Name text box
+[20-02-2024 06:55:42.378 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------PASSED--------------------
+[20-02-2024 06:55:42.379 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 05: Verify error msg at Last Name text box
+[20-02-2024 06:55:42.413 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------PASSED--------------------
+[20-02-2024 06:55:43.630 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 06: Enter to First Name text box
+[20-02-2024 06:55:43.712 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 07: Enter to Last Name text box
+[20-02-2024 06:55:43.869 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 08: Enter to Email text box
+[20-02-2024 06:55:43.929 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 09: Enter to Password text box
+[20-02-2024 06:55:43.996 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 10: Enter to Confirm Password text box
+[20-02-2024 06:55:44.047 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 11: Click to Register button
+[20-02-2024 06:55:45.439 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 12: Verify Success message is display
+[20-02-2024 06:55:45.606 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------FAILED--------------------
+[20-02-2024 06:55:55.801 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 01: Verify register link is displayed
+[20-02-2024 06:55:58.992 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------FAILED--------------------
+[20-02-2024 06:55:58.992 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 02: Click to register link
+[20-02-2024 06:56:00.291 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 03: Click to register button
+[20-02-2024 06:56:01.871 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 04: Verify error msg at First Name text box
+[20-02-2024 06:56:02.000 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------PASSED--------------------
+[20-02-2024 06:56:02.000 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 05: Verify error msg at Last Name text box
+[20-02-2024 06:56:02.171 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------PASSED--------------------
+[20-02-2024 06:56:03.341 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 06: Enter to First Name text box
+[20-02-2024 06:56:04.143 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 07: Enter to Last Name text box
+[20-02-2024 06:56:04.610 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 08: Enter to Email text box
+[20-02-2024 06:56:04.848 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 09: Enter to Password text box
+[20-02-2024 06:56:05.035 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 10: Enter to Confirm Password text box
+[20-02-2024 06:56:05.334 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 11: Click to Register button
+[20-02-2024 06:56:10.791 INFO com.nopcommerce.account.Level_17_ReoprtNG] - Register - Step 12: Verify Success message is display
+[20-02-2024 06:56:11.522 INFO com.nopcommerce.account.Level_17_ReoprtNG] - --------------------FAILED--------------------

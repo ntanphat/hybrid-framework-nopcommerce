@@ -1,5 +1,6 @@
 package commons;
 
+import java.io.File;
 import java.time.Duration;
 import java.util.Random;
 
@@ -14,6 +15,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.testng.Assert;
 import org.testng.Reporter;
+import org.testng.annotations.BeforeSuite;
 
 public class BaseTest {
 	protected final Logger log; 
@@ -25,26 +27,14 @@ public class BaseTest {
 	
 	protected String projectPath = System.getProperty("user.dir");
 	
-	protected WebDriver driver;
+	private WebDriver driver;
+
+	public WebDriver getDriver() {
+		return driver;
+	}
 
 	protected WebDriver getBrowserDriver(String browserName) {
 		BrowserList browser = BrowserList.valueOf(browserName.toUpperCase());
-		/*
-		 * if (browser == BrowserList.FIREFOX) {
-		 * //System.setProperty("webdriver.gecko.driver", projectPath +
-		 * "/browserDrivers/geckodriver"); //webdrivermanger ver. 4/5
-		 * //WebDriverManager.firefoxdriver().setup(); //driver = new FirefoxDriver();
-		 * 
-		 * //webdrivermanager ver. 5 //driver =
-		 * WebDriverManager.firefoxdriver().create();
-		 * 
-		 * //Use selenium manager, selenium ver 4+ driver = new FirefoxDriver(); } else
-		 * if (browser == BrowserList.CHROME) { driver = new ChromeDriver(); } else if
-		 * (browser == BrowserList.EDGE) { driver = new EdgeDriver(); } else if (browser
-		 * == BrowserList.OPERA) { //driver = WebDriverManager.operadriver().create(); }
-		 * else if (browser == BrowserList.SAFARI) { driver = new SafariDriver(); } else
-		 * { throw new RuntimeException("Browser name is invalid"); }
-		 */
 
 		switch (browser) {
 		case FIREFOX:
@@ -152,6 +142,33 @@ public class BaseTest {
 			Reporter.getCurrentTestResult().setThrowable(e);
 		}
 		return status;
+	}
+
+	@BeforeSuite
+	public void deleteFileInReport() {
+		// Remove all file in ReportNG screenshot (image)
+		deleteAllFileInFolder("reportNGImage");
+
+		// Remove all file in Allure attachment (json file)
+		deleteAllFileInFolder("allure-json");
+	}
+	
+	public void deleteAllFileInFolder(String folderName) {
+		try {
+			//No need to remove screenshot if we generation image base64
+			String pathFolderDownload = GlobalConstants.REPORTNG_IMAGE_PATH;
+			File file = new File(pathFolderDownload);
+			File[] listOfFiles = file.listFiles();
+			if (listOfFiles.length != 0) {
+				for (int i = 0; i < listOfFiles.length; i++) {
+					if (listOfFiles[i].isFile()) {
+						new File(listOfFiles[i].toString()).delete();
+					}
+				}
+			}
+		} catch (Exception e) {
+			System.out.print(e.getMessage());
+		}
 	}
 
 }

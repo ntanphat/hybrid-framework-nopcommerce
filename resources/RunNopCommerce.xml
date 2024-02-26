@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suite parallel="false" name="NopCommerce">
 
-<listeners>
-<listener class-name="commons.MethodListener"/>
-</listeners>
-	
+	<listeners>
+		<listener class-name="commons.MethodListener" />
+		<listener class-name="reportConfig.ExtentTestListener" />
+	</listeners>
+
 	<test name="Run on Firefox">
-	<parameter name="browser" value="firefox"/>
+		<parameter name="browser" value="firefox" />
 		<classes>
-			<class name="com.nopcommerce.account.Level_16_Log" />
+			<class name="com.nopcommerce.account.Level_18_Extent_V5" />
 		</classes>
 	</test>
-	
+
+	<!-- <test name="Run on Chrome">
+		<parameter name="browser" value="chrome" />
+		<classes>
+			<class name="com.nopcommerce.account.Level_18_Extent_V3" />
+		</classes>
+	</test>
+	-->
+
 </suite> <!-- Suite -->
