@@ -155,13 +155,12 @@ public class BaseTest {
 	
 	public void deleteAllFileInFolder(String folderName) {
 		try {
-			//No need to remove screenshot if we generation image base64
-			String pathFolderDownload = GlobalConstants.REPORTNG_IMAGE_PATH;
+			String pathFolderDownload = GlobalConstants.RELATIVE_PROJECT_PATH + File.separator + folderName;
 			File file = new File(pathFolderDownload);
 			File[] listOfFiles = file.listFiles();
 			if (listOfFiles.length != 0) {
 				for (int i = 0; i < listOfFiles.length; i++) {
-					if (listOfFiles[i].isFile()) {
+					if (listOfFiles[i].isFile() && !listOfFiles[i].getName().equals("environment.properties")) {
 						new File(listOfFiles[i].toString()).delete();
 					}
 				}
@@ -170,5 +169,6 @@ public class BaseTest {
 			System.out.print(e.getMessage());
 		}
 	}
+
 
 }

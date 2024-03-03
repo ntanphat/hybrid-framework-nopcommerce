@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 
 import commons.BasePage;
 import commons.PageGeneratorManager;
+import io.qameta.allure.Step;
 import pageUIs.user.HomePageUI;
 
 public class HomePageObject extends BasePage {
@@ -13,6 +14,7 @@ public class HomePageObject extends BasePage {
 		this.driver = driver;
 	}
 
+	@Step("Click to Register Link")
 	public RegisterPageObject clickToRegisterLink() {
 		waitForElementVisible(driver, HomePageUI.REGISTER_LINK);
 		clickToElement(driver, HomePageUI.REGISTER_LINK);
@@ -37,6 +39,7 @@ public class HomePageObject extends BasePage {
 		
 	}
 
+	@Step("Verify Register Link is displayed")
 	public boolean isRegisterLinkDisplayed() {
 		waitForElementVisible(driver, HomePageUI.REGISTER_LINK);
 		return isElementDisplay(driver, HomePageUI.REGISTER_LINK);

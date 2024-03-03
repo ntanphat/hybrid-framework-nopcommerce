@@ -23,6 +23,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 import io.opentelemetry.api.logs.GlobalLoggerProvider;
+import io.qameta.allure.Step;
 import pageObjects.user.AddressPageObject;
 import pageObjects.user.CustomerPageObject;
 import pageObjects.user.OrdersPageObject;
@@ -61,6 +62,7 @@ public class BasePage {
 		driver.navigate().forward();
 	}
 
+	@Step("Refresh page")
 	public void refreshCurrentPage(WebDriver driver) {
 		driver.navigate().refresh();
 	}

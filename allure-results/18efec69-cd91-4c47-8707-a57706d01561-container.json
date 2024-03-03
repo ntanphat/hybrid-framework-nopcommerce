@@ -1,0 +1,1 @@
+{"uuid":"18efec69-cd91-4c47-8707-a57706d01561","name":"NopCommerce","children":["fc975ccd-7253-4da4-9aa9-652cc446f157"],"befores":[{"name":"deleteFileInReport","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1709337682725,"stop":1709337682738}],"afters":[],"start":1709337682664,"stop":1709337700322}
