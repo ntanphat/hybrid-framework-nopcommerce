@@ -10,6 +10,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Cookie;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -308,7 +309,7 @@ public class BasePage {
 		}
 	}
 
-	public boolean isElementDisplay(WebDriver driver, String locator) {
+	public boolean isElementDisplayed(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isDisplayed();
 	}
 
@@ -316,6 +317,25 @@ public class BasePage {
 		return getWebElement(driver, getDynamicLocator(locator, restParams)).isDisplayed();
 	}
 
+	public void setImplicitWaitTimeout(WebDriver driver, long timeout) {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(timeout));
+	}
+	
+	public boolean isElementUnDisplayed(WebDriver driver, String locator) {
+		setImplicitWaitTimeout(driver, shortTimeout);
+		List<WebElement> elements = getListWebElement(driver, locator);
+		setImplicitWaitTimeout(driver, longTimeout);
+			if (elements.size() == 0) { // elements not exists in DOM
+				return true;
+			} else if (elements.size() > 0 && !elements.get(0).isDisplayed()) {
+				//element exists in DOM and not Displayed
+				return true;
+			} else {
+				//element exist in DOM
+				return false;
+			}
+		}
+	
 	public boolean isElementSelected(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isSelected();
 	}
@@ -491,5 +511,5 @@ public class BasePage {
 		getWebElement(driver, BasePageUI.UPLOAD_FILE_TYPE).sendKeys(fullFileName);
 	}
 	private long longTimeout = GlobalConstants.LONG_TIMEOUT;
-
+	private long shortTimeout = GlobalConstants.SHORT_TIMEOUT;
 }

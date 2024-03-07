@@ -59,7 +59,7 @@ public class UploadPageObject extends BasePage{
 
 	public boolean isContentTableDisplayed() {
 		waitForElementVisible(driver, UploadPageUI.CONTENT_TABLE);
-		return isElementDisplay(driver, UploadPageUI.CONTENT_TABLE);
+		return isElementDisplayed(driver, UploadPageUI.CONTENT_TABLE);
 	}
 
 	public boolean isDownloadButtonDisplayed(String fileName) {

@@ -42,7 +42,7 @@ public class HomePageObject extends BasePage {
 	@Step("Verify Register Link is displayed")
 	public boolean isRegisterLinkDisplayed() {
 		waitForElementVisible(driver, HomePageUI.REGISTER_LINK);
-		return isElementDisplay(driver, HomePageUI.REGISTER_LINK);
+		return isElementDisplayed(driver, HomePageUI.REGISTER_LINK);
 	}
 
 }
