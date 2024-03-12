@@ -174,3 +174,61 @@
 [22-02-2024 07:38:08.245 INFO com.nopcommerce.account.Level_18_Extent_V2] - Register - Step 11: Click to Register button
 [22-02-2024 07:38:11.503 INFO com.nopcommerce.account.Level_18_Extent_V2] - Register - Step 12: Verify Success message is display
 [22-02-2024 07:38:12.261 INFO com.nopcommerce.account.Level_18_Extent_V2] - --------------------FAILED--------------------
+[07-03-2024 06:46:51.405 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:46:51.471 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:46:51.519 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:46:51.557 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:46:51.641 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is displayed
+[07-03-2024 06:46:51.681 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:46:51.853 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is not displayed
+[07-03-2024 06:46:51.932 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------FAILED--------------------
+[07-03-2024 06:52:02.189 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:52:02.242 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:52:02.287 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:52:02.326 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:52:02.402 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is displayed
+[07-03-2024 06:52:02.469 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:52:02.625 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is not displayed
+[07-03-2024 06:52:02.700 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------FAILED--------------------
+[07-03-2024 06:52:02.979 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify First Name text box is not displayed
+[07-03-2024 06:56:18.132 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:56:18.184 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:56:18.224 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:56:18.266 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:56:18.349 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is displayed
+[07-03-2024 06:56:18.408 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 06:56:18.557 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is not displayed
+[07-03-2024 06:56:18.624 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------FAILED--------------------
+[07-03-2024 06:56:21.900 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify First Name text box is not displayed
+[07-03-2024 07:10:45.859 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:10:45.897 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:10:45.923 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:10:45.948 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:10:46.030 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is displayed
+[07-03-2024 07:10:46.053 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:10:48.200 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is not displayed
+[07-03-2024 07:10:48.248 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:10:51.547 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify First Name text box is not displayed
+[07-03-2024 07:11:21.618 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:11:21.619 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Surname text box is not displayed
+[07-03-2024 07:11:51.659 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:11:51.661 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Email text box is not displayed
+[07-03-2024 07:12:21.714 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[07-03-2024 07:12:21.718 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Password text box is not displayed
+[07-03-2024 07:12:51.788 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:27.137 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:27.171 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:27.197 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:27.221 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:27.317 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is displayed
+[08-03-2024 06:32:27.338 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:29.497 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Confirm Email text box is not displayed
+[08-03-2024 06:32:29.543 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:32.859 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify First Name text box is not displayed
+[08-03-2024 06:32:37.945 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:37.946 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Surname text box is not displayed
+[08-03-2024 06:32:42.991 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:42.993 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Email text box is not displayed
+[08-03-2024 06:32:48.033 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------
+[08-03-2024 06:32:48.035 INFO com.facebook.home.Level_20_Element_Undisplayed] - Verify Password text box is not displayed
+[08-03-2024 06:32:53.085 INFO com.facebook.home.Level_20_Element_Undisplayed] - --------------------PASSED--------------------

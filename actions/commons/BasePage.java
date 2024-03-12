@@ -258,8 +258,12 @@ public class BasePage {
 		}
 	}
 
-	public String getElementAttribute(WebDriver driver, String locator, String attributeName) {
+	public String getElementAttributeValue(WebDriver driver, String locator, String attributeName) {
 		return getWebElement(driver, locator).getAttribute(attributeName);
+	}
+	
+	public String getElementAttributeValue(WebDriver driver, String locator, String attributeName, String... restParams) {
+		return getWebElement(driver, getDynamicLocator(locator, restParams)).getAttribute(attributeName);
 	}
 
 	public String getElementCssValue(WebDriver driver, String locator, String cssPropertyName) {

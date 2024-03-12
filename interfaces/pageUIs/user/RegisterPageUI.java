@@ -13,5 +13,5 @@ public class RegisterPageUI {
 	public static final String PASSWORD_ERROR_MSG = "xpath=//span[@id='Password-error']";
 	public static final String CONFIRM_PASSWORD_ERROR_MSG = "xpath=//span[@id='ConfirmPassword-error']";
 	public static final String RESGISTRATION_COMPLETED_MSG = "xpath=//div[@class='result']";
-	public static final String NOP_COMMERCE_LOGO = "xpath=//div[@class='header-logo']//img";
+	
 }

@@ -4,18 +4,20 @@ import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
 
-import commons.BasePage;
+import commons.BaseElement;
 import commons.PageGeneratorManager;
 import pageUIs.user.MyAccountSideBarPageUI;
 
-public class MyAccountSideBarPageObject extends BasePage {
+public class MyAccountSideBarPageObject extends BaseElement {
 	WebDriver driver;
 
 	public MyAccountSideBarPageObject(WebDriver driver) {
+		super(driver);
 		this.driver = driver;
 	}
 	
 	public MyAccountSideBarPageObject(WebDriver driver, long timeout) {
+		super(driver);
 		this.driver = driver;
 		this.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(timeout));
 	}
