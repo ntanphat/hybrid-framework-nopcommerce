@@ -33,6 +33,12 @@ public class HomePageObject extends BaseElement {
 		clickToElement(driver, HomePageUI.MY_ACCOUNT_LINK);
 		return PageGeneratorManager.getCustomerPage(driver);
 	}
+	
+	public CustomerPageObject openMyAccountLink() {
+		String url = getElementAttributeValue(driver, HomePageUI.MY_ACCOUNT_LINK, "href");
+		openPageURL(driver, url);
+		return PageGeneratorManager.getCustomerPage(driver);
+	}
 
 	public void clickLogoutLink() {
 		waitForElementVisible(driver, HomePageUI.LOGOUT_LINK);
